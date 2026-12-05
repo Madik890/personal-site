@@ -3,7 +3,7 @@
 ## 3.1 Sitemap
 
 ```
-/                     Home: language selection (auto-redirect to saved/browser language)
+/                     Home: language selection (redirect to saved language)
 ├── /kk/              Қазақша  ─┐
 ├── /ru/              Русский   │ each page has the same sections:
 ├── /en/              English   │  #about · #education · #subjects · #interests

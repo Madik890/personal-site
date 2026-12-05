@@ -47,8 +47,8 @@ const parts = files.map((f) => {
   const ext = extname(p);
   if (ext === '.png') return `<figure><img src="${relative(dirname(resolve(out)), p).replace(/\\/g, '/')}" alt=""><figcaption>${basename(p)}</figcaption></figure>`;
   if (ext === '.mmd') return `<figure><pre class="mermaid">${esc(readFileSync(p, 'utf8'))}</pre><figcaption>Source: docs/uml/${basename(p)}</figcaption></figure>`;
-  if (ext === '.txt') return `<pre>${esc(readFileSync(p, 'utf8'))}</pre>`;
-  return `<section>${md(readFileSync(p, 'utf8'))}</section>`;
+  if (ext === '.txt') return `<pre>${esc(readFileSync(p, 'utf8').replace(/^﻿/, ''))}</pre>`;
+  return `<section>${md(readFileSync(p, 'utf8').replace(/^﻿/, ''))}</section>`;
 });
 
 writeFileSync(out, `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc(title)}</title>
