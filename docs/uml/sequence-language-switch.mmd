@@ -9,10 +9,11 @@ sequenceDiagram
   R->>S: read "lang"
   alt saved language exists
     S-->>R: "ru"
+    R->>B: location.replace("/ru/")
   else nothing saved
     R->>B: navigator.languages
+    R-->>U: show 4 language cards, browser language highlighted
   end
-  R->>B: location.replace("/ru/")
   U->>P: click "EN" in header (while at #projects)
   P->>S: save lang = "en"
   P->>B: navigate to /en/#projects

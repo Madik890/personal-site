@@ -28,7 +28,7 @@ Hosting: InfinityFree free subdomain over HTTPS. Languages: Kazakh, Russian, Eng
 
 | ID | Requirement | Priority |
 |---|---|---|
-| FR-01 | The root URL shows a home/language-selection page with links to Kazakh, Russian, English and Japanese versions; it redirects to the saved or browser language. | Must |
+| FR-01 | The root URL shows a home/language-selection page with links to Kazakh, Russian, English and Japanese versions; it redirects to the saved language, otherwise highlights the browser language. | Must |
 | FR-02 | Every language page has a language switcher in the header that opens the same section in another language. | Must |
 | FR-03 | The site shows a short introduction with name, photo and one-line description. | Must |
 | FR-04 | The site shows education: KBTU, faculty (SITE), major (Information Systems), year, previous high school. | Must |

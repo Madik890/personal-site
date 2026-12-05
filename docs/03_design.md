@@ -80,7 +80,7 @@ site/assets/js/main.js      behaviour: language memory, switcher keeps #section,
 
 * **Pages/components**: header (brand, language switcher, section nav), hero, education, subjects, interests, projects, plans, contact (form + privacy), footer. Each component is one render function in `tools/build.mjs`.
 * **Navigation**: in-page anchors (`#education` …) with identical IDs in all languages, sticky header, skip link.
-* **Language switching**: each language is a real URL (`/kk/`, `/ru/`, `/en/`, `/ja/`) with `<html lang>`, translated `<title>`/description and `hreflang` alternates. The switcher is a list of normal links (works without JS); `main.js` appends the current `#section` and saves the choice to `localStorage` (key `lang`). The root page reads it (or `navigator.languages`) and redirects.
+* **Language switching**: each language is a real URL (`/kk/`, `/ru/`, `/en/`, `/ja/`) with `<html lang>`, translated `<title>`/description and `hreflang` alternates. The switcher is a list of normal links (works without JS); `main.js` appends the current `#section` and saves the choice to `localStorage` (key `lang`). The root page redirects to the saved language; with no saved choice it shows four language cards and highlights the one matching `navigator.languages`.
 * **Storage**: no database and no server storage. Content in JSON files in Git; only `localStorage.lang` on the client. The contact form builds a `mailto:` URL; nothing is sent to the server.
 
 UML (editable Mermaid sources in `docs/uml/`):
