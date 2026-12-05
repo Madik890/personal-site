@@ -7,7 +7,15 @@ node tools/build.mjs | Out-Null
 node tests/check.mjs | Select-Object -Last 1
 
 $secure = Read-Host "FTP password for $User (from the InfinityFree account page)" -AsSecureString
-$plain = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure))
+$plain = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)).Trim()
+Write-Host "Password length: $($plain.Length) characters"
+# Check the login once before uploading every file.
+curl.exe -s -S --ssl-reqd --list-only --user "${User}:$plain" "ftp://$FtpHost/htdocs/" | Out-Null
+if ($LASTEXITCODE -ne 0) {
+  Write-Host "Login failed (curl $LASTEXITCODE). Check the password on the InfinityFree account page; a new account's FTP can take up to ~30 minutes to start working."
+  exit 1
+}
+Write-Host "Login OK"
 $root = (Resolve-Path dist).Path
 $files = Get-ChildItem -Recurse -File -Force dist
 $failed = 0

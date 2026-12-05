@@ -62,5 +62,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const spy = new IntersectionObserver((entries) => entries.forEach((en) => {
     if (en.isIntersecting && location.hash !== `#${en.target.id}`) history.replaceState(null, '', `#${en.target.id}`);
   }), { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('main section[id]').forEach((s) => spy.observe(s));
+  // Start only after the user scrolls by hand, so an anchor jump near the page end keeps its #section.
+  const startSpy = () => {
+    ['wheel', 'touchmove', 'keydown'].forEach((t) => removeEventListener(t, startSpy));
+    document.querySelectorAll('main section[id]').forEach((s) => spy.observe(s));
+  };
+  ['wheel', 'touchmove', 'keydown'].forEach((t) => addEventListener(t, startSpy, { passive: true }));
 });

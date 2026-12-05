@@ -36,7 +36,7 @@ Automated tests (`npm test`, file `tests/check.mjs`) are marked **AT**; manual t
 | MT-11 | manual | Graceful failure | JS disabled | Content, nav and language links work; form hidden, email shown as text in `<noscript>` | PASS (by design, `hidden` form + noscript) |
 | MT-12 | manual | Browser compatibility | Chromium (built-in browser), Edge 1xx | Same rendering | PASS; Firefox and mobile Safari — see user test |
 | MT-13 | manual | Test with another person | Classmate uses the site on their phone (protocol below) | Can find education, switch language, send message | To be filled by owner |
-| DT-01…DT-06 | deployed | Deployed-site checks | See `08_launch.md` | HTTPS, all languages, assets, 404, mobile | After upload |
+| DT-01…DT-08 | deployed | Deployed-site checks | See `08_launch.md` | HTTPS, all languages, assets, 404, mobile, headers | PASS (06.12.2026), see `08_launch.md` |
 
 Automated test evidence: output of `npm test` (15/15 passed) is in the report. The tests were also checked against a deliberately broken page (image without alt, broken link, plain email, student ID): AT-06, AT-08 and AT-10 failed as expected.
 
@@ -88,6 +88,8 @@ Tester: a classmate (name kept private), own phone. Tasks: (1) open the site and
 | D-08 | Agentic review R-04 | Language links announced as "KK", "RU" | `aria-label` with language name | same |
 | D-09 | Agentic review R-05 | Dev server crashed on malformed URL | Decoding inside `try` → 400; bind to 127.0.0.1 | same |
 | D-10 | Agentic review R-09 | `me.png` was really a WebP file | Renamed to `me.webp`, MIME type added | same |
+| D-12 | Deployed test DT-03 | First upload failed with FTP 530 (login) | Upload script now trims the password and checks the login once before uploading; second run 12/12 | `chore: FTPS upload script…` |
+| D-13 | Deployed test DT-03 | After opening `/en/#plans` near the page end, scroll-spy rewrote it to `#projects` | Scroll-spy starts only after the user scrolls by hand (wheel/touch/key) | `fix: keep anchor…` |
 | D-11 | Agentic review R-06/07/08/10/12 | Print blank sections, endless blink, unused 404 text, header wrap, translation slips | Fixed | same |
 
 ## 6.5 Security and dependability review

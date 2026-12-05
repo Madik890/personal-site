@@ -11,14 +11,14 @@
 
 | Test | Check | Expected | Result |
 |---|---|---|---|
-| DT-01 | `http://24b031756.freedev.app/` | Redirects to `https://…` (padlock) | |
-| DT-02 | `/kk/`, `/ru/`, `/en/`, `/ja/` | Load; Kazakh letters ә ғ қ ң ө ұ ү һ і and Japanese display correctly | |
-| DT-03 | Language switcher on each page | Same section in the other language | |
-| DT-04 | Photo, favicon, CSS, JS | No missing assets (DevTools → Network: no 404) | |
-| DT-05 | `/missing-page` | Custom 404 page | |
-| DT-06 | Phone (real device) | No horizontal scroll, menu usable, form works | |
-| DT-07 | Contact form | Mail app opens with pre-filled message | |
-| DT-08 | Response headers (DevTools → Network → document) | `content-security-policy`, `x-content-type-options` present | |
+| DT-01 | `http://24b031756.freedev.app/` | Redirects to `https://…` (padlock) | PASS — redirected to `https://24b031756.freedev.app/` |
+| DT-02 | `/kk/`, `/ru/`, `/en/`, `/ja/` | Load; Kazakh letters ә ғ қ ң ө ұ ү һ і and Japanese display correctly | PASS — all 200, correct `lang` and titles, `charset=UTF-8`, Kazakh letters present |
+| DT-03 | Language switcher on each page | Same section in the other language | PASS (`/en/#plans` → `/ja/#projects` case found and fixed, see D-13). Host limitation: on the very first visit to a page the host's security check (`?i=1`) drops the `#section` |
+| DT-04 | Photo, favicon, CSS, JS | No missing assets (DevTools → Network: no 404) | PASS — CSS, JS, `me.webp` (image/webp), favicon all 200 |
+| DT-05 | `/missing-page` | Custom 404 page | PASS — HTTP 404 with the 4-language page |
+| DT-06 | Phone (real device) | No horizontal scroll, menu usable, form works | PASS at 375×812 emulation (`scrollWidth ≤ innerWidth`); real phone — owner |
+| DT-07 | Contact form | Mail app opens with pre-filled message | Form shown and validated; opening the mail app — owner's device |
+| DT-08 | Response headers (DevTools → Network → document) | `content-security-policy`, `x-content-type-options` present | PASS — CSP, HSTS, nosniff, X-Frame-Options DENY, Referrer-Policy all sent |
 
 ## 8.3 Launch record
 
@@ -28,7 +28,7 @@
 | Final commit | `git rev-parse --short HEAD` → see `04_Demo.txt` |
 | Release tag / archive | `v1.0`, `release/site-v1.0.zip` |
 | Launch date | 06.12.2026 |
-| Screenshots | `docs/screenshots/` (local) + deployed screenshots |
+| Screenshots | `docs/screenshots/` — local build and `deployed-*.png` from the live site |
 | Hosting limitations | InfinityFree free plan: a JavaScript security check runs before the first visit and sets a technical cookie, and visitors with JS disabled or automated tools cannot pass it. No server-side mail. Daily hits limit. Possible short downtime. The free subdomain name is decided by the host. |
 
 ## 8.4 Reflection
