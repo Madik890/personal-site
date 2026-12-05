@@ -11,7 +11,7 @@ Requires Node.js ≥ 18. Nothing to install.
 
 ```bash
 npm run build   # content/*.json + site/ -> dist/
-npm test        # build + 14 automated checks (tests/check.mjs)
+npm test        # build + 15 automated checks (tests/check.mjs)
 npm run serve   # preview dist/ at http://localhost:8080/
 ```
 
@@ -34,4 +34,4 @@ Change the text in `content/<lang>.json` — keep the same keys in all four file
 
 ## Licence and reused components
 
-Code: MIT (see `LICENSE`). No third-party code, fonts, icons or images are bundled. The portrait `site/assets/img/me.png` belongs to the site owner and is not covered by the MIT licence. Development-time tools: Node.js (MIT), Mermaid (MIT, for diagrams in the report), Microsoft Edge headless (screenshots/PDF).
+Code: MIT (see `LICENSE`). No third-party code, fonts, icons or images are bundled. The portrait `site/assets/img/me.webp` belongs to the site owner and is not covered by the MIT licence. Development-time tools: Node.js (MIT), Mermaid (MIT, for diagrams in the report), Microsoft Edge headless (screenshots/PDF).

@@ -7,17 +7,17 @@ Personal website of Madiyar Yernazarov (KBTU, Information Systems, 3rd year) for
 
 ## Commands
 - `npm run build` — generate `dist/`
-- `npm test` — build + automated checks; must print `14/14 passed`
+- `npm test` — build + automated checks; must print `15/15 passed`
 - `npm run serve` — local preview on port 8080
 
 ## Repository map
 - `content/*.json` — all visible text; identical key structure in every language
-- `tools/build.mjs` — HTML generation (one render function per section)
+- `tools/build.mjs` — HTML generation: `head`, `header`, `sections` (all page sections in one template), `footer`, `renderRoot`, `render404`
 - `site/assets/css/style.css` — theme (CSS variables, light + dark), layout
 - `site/assets/js/main.js` — language memory, form validation, reveal animation
 - `site/assets/js/root.js` — root page redirect to saved language
 - `site/.htaccess` — HTTPS redirect, security headers, 404
-- `tests/check.mjs` — automated checks AT-01…AT-14
+- `tests/check.mjs` — automated checks AT-01…AT-15
 
 ## Conventions
 - Semantic HTML, one `<h1>` per page, labels for all fields, `alt` for all images.

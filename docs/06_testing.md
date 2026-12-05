@@ -19,11 +19,12 @@ Automated tests (`npm test`, file `tests/check.mjs`) are marked **AT**; manual t
 | AT-09 | auto | Encoding | Kazakh letters (ә ғ қ ң ө ұ ү һ і), Cyrillic, Japanese present | Yes | PASS |
 | AT-10 | auto | Privacy | No plain email, phone, student ID, third-party requests | None | PASS |
 | AT-11 | auto | Performance / CSP | `dist/` < 200 KB, no inline script/style | 73 KB | PASS |
-| AT-12 | auto | Accessibility | Contrast of text colour pairs, light + dark | min 5.09:1 | PASS |
+| AT-12 | auto | Accessibility | Contrast of text colour pairs, light + dark; focus ring uses --accent (≥ 3:1) | min 5.09:1 | PASS (focus check added after review R-02) |
 | AT-13 | auto | Security | `.htaccess` has HTTPS redirect, CSP, 404 | Yes | PASS |
 | AT-14 | auto | Quality | No secrets / placeholder text in source | None | PASS |
+| AT-15 | auto | Maintainability | Every content string is rendered somewhere (no dead keys) | All used | PASS (added after review R-11) |
 | MT-01 | manual | Navigation | Open `/`, click "English" | `/en/` opens | PASS |
-| MT-02 | manual | Three-language switching | On `/en/#projects` (375 px) click "RU" | `/ru/#projects`, `lang="ru"`, `localStorage.lang = "ru"` | PASS |
+| MT-02 | manual | Three-language switching | On `/en/#projects` (375 px) click "RU"; after fix R-01 also: scroll (not click) to Subjects on `/kk/`, URL becomes `/kk/#subjects` | `/ru/#projects`, `lang="ru"`, `localStorage.lang = "ru"` | PASS |
 | MT-03 | manual | Language memory | Open `/` again after MT-02 | Redirect to `/ru/` | PASS |
 | MT-04 | manual | Forms / error handling | Submit empty form on `/ru/#contact` | Russian errors under both fields, focus on "Name" | PASS |
 | MT-05 | manual | Forms | Name `Test & <b>user</b>`, message with `?&subject=hack`, Send | No errors, status note shown, mail app opens; special characters stay inside the encoded body (no header injection) | PASS (note shown, no errors; opening of the mail app to be confirmed on the owner's device) |
@@ -37,7 +38,7 @@ Automated tests (`npm test`, file `tests/check.mjs`) are marked **AT**; manual t
 | MT-13 | manual | Test with another person | Classmate uses the site on their phone (protocol below) | Can find education, switch language, send message | To be filled by owner |
 | DT-01…DT-06 | deployed | Deployed-site checks | See `08_launch.md` | HTTPS, all languages, assets, 404, mobile | After upload |
 
-Automated test evidence: output of `npm test` (14/14 passed) is in the report. The tests were also checked against a deliberately broken page (image without alt, broken link, plain email, student ID): AT-06, AT-08 and AT-10 failed as expected.
+Automated test evidence: output of `npm test` (15/15 passed) is in the report. The tests were also checked against a deliberately broken page (image without alt, broken link, plain email, student ID): AT-06, AT-08 and AT-10 failed as expected.
 
 ## 6.2 Requirements traceability
 
@@ -81,7 +82,13 @@ Tester: a classmate (name kept private), own phone. Tasks: (1) open the site and
 | D-02 | Manual test of root page | FR-01 said "redirect to browser language", but AC-01 requires showing the choice | Root highlights browser language, redirects only to saved choice; docs updated | `test: automated checks…` |
 | D-03 | Automated test AT-08 design | Contact form is useless without JS | Form is `hidden` by default and shown by JS; email shown in `<noscript>` | first version |
 | D-04 | Screenshot run | Headless Edge has a minimum window width (~500 px), mobile screenshots were cut | Screenshots taken through a 375 px iframe (testing tool issue, not a site defect) | — |
-| D-05+ | Agentic review | See `07_ai_workflow.md` | | |
+| D-05 | Agentic review R-01 | Switching language after scrolling (not clicking) lost the section | Scroll-spy updates `#section` with `history.replaceState` | `fix: agentic review…` |
+| D-06 | Agentic review R-02 | Focus ring 2.27:1 in light theme (< 3:1) | Focus ring uses `--accent` (5.09:1) + test | same |
+| D-07 | Agentic review R-03 | Privacy text said "no cookies", but the host's security check sets one | Text reworded in 4 languages | same |
+| D-08 | Agentic review R-04 | Language links announced as "KK", "RU" | `aria-label` with language name | same |
+| D-09 | Agentic review R-05 | Dev server crashed on malformed URL | Decoding inside `try` → 400; bind to 127.0.0.1 | same |
+| D-10 | Agentic review R-09 | `me.png` was really a WebP file | Renamed to `me.webp`, MIME type added | same |
+| D-11 | Agentic review R-06/07/08/10/12 | Print blank sections, endless blink, unused 404 text, header wrap, translation slips | Fixed | same |
 
 ## 6.5 Security and dependability review
 

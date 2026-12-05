@@ -136,7 +136,16 @@ test('AT-12', 'Colour contrast of text pairs ≥ 4.5:1 (light and dark theme)', 
       out.push(r);
     }
   }
-  return `min ${Math.min(...out).toFixed(2)}:1`;
+  // Focus outline uses --accent: non-text contrast needs ≥ 3:1 against paper and card (WCAG 1.4.11).
+  assert(/:focus-visible \{ outline: 3px solid var\(--accent\)/.test(css), 'focus outline must use --accent');
+  return `min ${Math.min(...out).toFixed(2)}:1 (focus ring included)`;
+});
+
+test('AT-15', 'Every content string is actually used on a page', () => {
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  const all = Object.values(pages).join('\n');
+  for (const l of LANGS) for (const [k, v] of flat(dicts[l]))
+    if (v !== '') assert(all.includes(esc(v)), `${l}:${k} is never rendered`);
 });
 
 test('AT-13', '.htaccess forces HTTPS, sets CSP and the 404 page', () => {

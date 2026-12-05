@@ -56,5 +56,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }), { threshold: 0.08 });
   items.forEach((s) => io.observe(s));
   // Sections opened by anchor (e.g. after a language switch) must be visible at once.
-  if (location.hash) document.querySelector(location.hash)?.classList.add('in');
+  if (location.hash) document.getElementById(location.hash.slice(1))?.classList.add('in');
+
+  // Keep #section in the URL while scrolling, so a language switch opens the same section (AC-03).
+  const spy = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (en.isIntersecting && location.hash !== `#${en.target.id}`) history.replaceState(null, '', `#${en.target.id}`);
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('main section[id]').forEach((s) => spy.observe(s));
 });

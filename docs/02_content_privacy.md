@@ -22,7 +22,7 @@ Every text item exists in `content/en.json`, `content/ru.json`, `content/kk.json
 
 | Item | File | Source | Owner / licence |
 |---|---|---|---|
-| Profile picture (pixel-art portrait) | `site/assets/img/me.png` | Provided by the site owner | Owner of the website (to be confirmed by owner — see note) |
+| Profile picture (pixel-art portrait) | `site/assets/img/me.webp` | Provided by the site owner | Owner of the website (to be confirmed by owner — see note) |
 | Favicon (pixel heart / letter "M") | `site/assets/img/favicon.svg` | Drawn in SVG code for this project | Owner, MIT |
 | Icons | none — text labels and Unicode symbols only | — | — |
 | Fonts | none downloaded — system font stacks | — | — |

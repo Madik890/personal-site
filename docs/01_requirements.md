@@ -20,7 +20,7 @@ Hosting: InfinityFree free subdomain over HTTPS. Languages: Kazakh, Russian, Eng
 | R-01 | AI generates fabricated claims (fake awards, skills) | High | High | Every sentence reviewed against owner's answers; no competitions are claimed. |
 | R-02 | Machine translation is wrong (especially Kazakh/Japanese) | Medium | Medium | Owner reviews KK/RU; automated key-parity test; consistent terminology table. |
 | R-03 | Oversharing personal data | Medium | High | Data classification (Task 2); no student ID/phone on the page; email obfuscated. |
-| R-04 | Hosting limitations (InfinityFree anti-bot JS, downtime) | Medium | Medium | Static site, no server dependencies; source backed up in Git; limitation documented. |
+| R-04 | Hosting limitations (InfinityFree anti-bot JS, downtime) | Medium | Medium | Static site, no server dependencies; source backed up in Git; limitation documented. Known effect: the host's JS security check sets a technical cookie and blocks visitors without JavaScript, so NFR-06 "usable with JS disabled" holds for the site code but not behind InfinityFree's check. |
 | R-05 | Deadline overrun | Medium | High | Two short iterations; MVP first, polish second. |
 | R-06 | Broken links/assets after upload | Low | High | Relative paths, automated link check, post-deployment checks. |
 

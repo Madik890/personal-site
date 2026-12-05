@@ -33,7 +33,7 @@ ${alternates ? LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="/${
 
 const langSwitcher = (current, dicts, label) => `<nav class="langs" aria-label="${esc(label)}">
   <ul>${LANGS.map((l) => `
-    <li><a href="/${l}/" hreflang="${l}" lang="${l}" data-lang-link="${l}"${l === current ? ' aria-current="page"' : ''}><abbr title="${esc(dicts[l].langName)}">${l.toUpperCase()}</abbr></a></li>`).join('')}
+    <li><a href="/${l}/" hreflang="${l}" lang="${l}" data-lang-link="${l}" aria-label="${esc(dicts[l].langName)}"${l === current ? ' aria-current="page"' : ''}><abbr title="${esc(dicts[l].langName)}">${l.toUpperCase()}</abbr></a></li>`).join('')}
   </ul>
 </nav>`;
 
@@ -53,7 +53,7 @@ const link = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener
 const sections = (t) => `
 <section id="about" class="hero">
   <figure class="polaroid">
-    <img src="/assets/img/me.png" width="480" height="270" alt="${esc(t.hero.photoAlt)}">
+    <img src="/assets/img/me.webp" width="480" height="270" alt="${esc(t.hero.photoAlt)}">
   </figure>
   <div>
     <p class="kicker">${esc(t.hero.hello)}</p>
@@ -180,10 +180,10 @@ ${footer(t)}
 };
 
 // Root: language chooser; root.js redirects if a language was chosen before.
-export const renderRoot = (dicts) => `${head({ lang: 'kk', title: [dicts.en, dicts.kk, dicts.ja].map((d) => d.hero.name).join(' · '), description: dicts.en.meta.description, alternates: true })}
+export const renderRoot = (dicts) => `${head({ lang: 'kk', title: [dicts.en, dicts.kk, dicts.ja].map((d) => d.hero.name).join(' · '), description: dicts.en.meta.description })}
 <body class="chooser">
 <main id="main">
-  <img class="avatar" src="/assets/img/me.png" width="240" height="135" alt="${esc(dicts.kk.hero.photoAlt)}">
+  <img class="avatar" src="/assets/img/me.webp" width="240" height="135" alt="${esc(dicts.kk.hero.photoAlt)}">
   <h1>${esc(dicts.kk.hero.name)}</h1>
   <ul class="lang-cards">${LANGS.map((l) => `
     <li lang="${l}"><a href="/${l}/" hreflang="${l}" data-lang-link="${l}"><strong>${esc(dicts[l].langName)}</strong><span>${esc(dicts[l].root.choose)}</span></a></li>`).join('')}
@@ -199,7 +199,7 @@ export const render404 = (dicts) => `${head({ lang: 'en', title: `404 · ${dicts
 <main id="main">
   <h1 class="big404">404</h1>
   <ul class="lang-cards">${LANGS.map((l) => `
-    <li lang="${l}"><a href="/${l}/" hreflang="${l}"><strong>${esc(dicts[l].notFound.title)}</strong><span>${esc(dicts[l].notFound.text)}</span></a></li>`).join('')}
+    <li lang="${l}" class="nf"><strong>${esc(dicts[l].notFound.title)}</strong><span>${esc(dicts[l].notFound.text)}</span><a href="/${l}/" hreflang="${l}">${esc(dicts[l].notFound.home)} →</a></li>`).join('')}
   </ul>
 </main>
 </body>
