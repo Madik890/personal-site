@@ -44,7 +44,7 @@ Every text item exists in `content/en.json`, `content/ru.json`, `content/kk.json
 | Email address | Public (limited) | Published only via an obfuscated link/form, not as plain text in HTML |
 | Portrait | Public (stylised, pixel-art) | Published |
 | Future university plan (AITU) | Public | Published |
-| Student ID (24B…) | Private | **Omitted** from page content; not used in visible text |
+| Student ID (24B…) | Private (owner's decision for the domain) | **Omitted** from page content. The owner chose it as the free subdomain `24b031756.freedev.app`, following the course example `YourStudentID.freedev.app`; it is not repeated anywhere on the pages (checked by AT-10). |
 | Date of birth / age | Private | Omitted |
 | Phone number, home address | Private | Omitted |
 | Grades, transcripts, ID documents | Private | Omitted |

@@ -2,7 +2,7 @@
 
 A static personal website in **Kazakh, Russian, English and Japanese**, built with a documented vibe-coding workflow for the KBTU Software Engineering course (TSIS #01).
 
-* Live: see `04_Demo.txt` / `docs/08_launch.md` (InfinityFree, HTTPS)
+* Live: https://24b031756.freedev.app/ (InfinityFree, HTTPS)
 * Stack: HTML, CSS, vanilla JavaScript; Node.js script that pre-renders one page per language. No frameworks, no runtime dependencies.
 
 ## Commands

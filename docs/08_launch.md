@@ -4,14 +4,14 @@
 
 1. Create a free InfinityFree account (2FA on), then **Create Account → free subdomain** (for example `madiyar-yernazarov.freedev.app` or another free InfinityFree domain). No purchase.
 2. Control panel → **SSL Certificates** → issue the free certificate for the subdomain, and wait until it shows as active.
-3. On the computer: `npm test` (must print 15/15), then upload `release/site-v1.0.zip` (the contents of `dist/`): **File Manager → htdocs → Upload → extract**, or FTP (FileZilla, FTPS). Make sure `.htaccess`, `index.html`, `404.html`, `kk/`, `ru/`, `en/`, `ja/` and `assets/` sit directly in `htdocs/`. Delete InfinityFree's default `index2.html` if present.
-4. Open `https://<subdomain>/` and run the deployed checks DT-01…DT-08 below.
+3. On the computer: `npm test` (must print 15/15), then upload with `powershell -File tools/upload-ftp.ps1 -User if0_XXXXXXXX` (FTPS, password typed at the prompt, never stored), or upload `release/site-v1.0.zip` (the contents of `dist/`): **File Manager → htdocs → Upload → extract**, or FTP (FileZilla, FTPS). Make sure `.htaccess`, `index.html`, `404.html`, `kk/`, `ru/`, `en/`, `ja/` and `assets/` sit directly in `htdocs/`. Delete InfinityFree's default `index2.html` if present.
+4. Open `https://24b031756.freedev.app/` and run the deployed checks DT-01…DT-08 below.
 
 ## 8.2 Deployed-site checks
 
 | Test | Check | Expected | Result |
 |---|---|---|---|
-| DT-01 | `http://<subdomain>/` | Redirects to `https://…` (padlock) | |
+| DT-01 | `http://24b031756.freedev.app/` | Redirects to `https://…` (padlock) | |
 | DT-02 | `/kk/`, `/ru/`, `/en/`, `/ja/` | Load; Kazakh letters ә ғ қ ң ө ұ ү һ і and Japanese display correctly | |
 | DT-03 | Language switcher on each page | Same section in the other language | |
 | DT-04 | Photo, favicon, CSS, JS | No missing assets (DevTools → Network: no 404) | |
@@ -24,7 +24,7 @@
 
 | Item | Value |
 |---|---|
-| Public URL | https://<subdomain> |
+| Public URL | https://24b031756.freedev.app |
 | Final commit | `git rev-parse --short HEAD` → see `04_Demo.txt` |
 | Release tag / archive | `v1.0`, `release/site-v1.0.zip` |
 | Launch date | 06.12.2026 |
