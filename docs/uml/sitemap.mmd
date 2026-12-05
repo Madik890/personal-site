@@ -1,0 +1,8 @@
+flowchart TD
+  Root["/ — language selection"] --> KK["/kk/ Қазақша"]
+  Root --> RU["/ru/ Русский"]
+  Root --> EN["/en/ English"]
+  Root --> JA["/ja/ 日本語"]
+  Root -.-> NF["/404.html"]
+  EN --> S1["#about"] & S2["#education"] & S3["#subjects"] & S4["#interests"] & S5["#projects"] & S6["#plans"] & S7["#contact + privacy"]
+  KK -. same sections .- RU -. same sections .- EN -. same sections .- JA

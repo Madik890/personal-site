@@ -1,0 +1,64 @@
+classDiagram
+  direction LR
+  class ContentJSON {
+    <<data: content/*.json>>
+    meta
+    nav
+    hero
+    education
+    subjects[]
+    interests
+    projects[]
+    plans
+    contact
+    notFound
+  }
+  class BuildScript {
+    <<tools/build.mjs>>
+    +LANGS: kk, ru, en, ja
+    +renderPage(lang, t) string
+    +renderHeader(lang, t)
+    +renderSections(t)
+    +renderRoot(dicts)
+    +render404(dicts)
+    +copyStatic()
+  }
+  class CheckScript {
+    <<tests/check.mjs>>
+    +keyParity()
+    +noEmptyValues()
+    +htmlChecks()
+    +linkTargetsExist()
+  }
+  class StaticPage {
+    <<dist/{lang}/index.html>>
+    html lang
+    title, meta description
+    hreflang links
+  }
+  class MainJS {
+    <<site/assets/js/main.js>>
+    +rememberLanguage()
+    +keepSectionOnSwitch()
+    +validateForm()
+    +revealOnScroll()
+  }
+  class StyleCSS {
+    <<site/assets/css/style.css>>
+    warm theme variables
+    responsive grid
+    reduced-motion
+  }
+  class Htaccess {
+    <<site/.htaccess>>
+    HTTPS redirect
+    security headers
+    ErrorDocument 404
+  }
+  ContentJSON --> BuildScript : read
+  BuildScript --> StaticPage : generates
+  CheckScript --> ContentJSON : validates
+  CheckScript --> StaticPage : validates
+  StaticPage --> MainJS : loads
+  StaticPage --> StyleCSS : loads
+  Htaccess ..> StaticPage : serves

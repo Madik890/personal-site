@@ -1,0 +1,25 @@
+%% Use-case diagram (Mermaid flowchart notation: actors on the sides, use cases as rounded nodes)
+flowchart LR
+  V((Visitor))
+  T((Teacher / Recruiter))
+  O((Owner))
+  subgraph Site["Personal website"]
+    UC1([Choose language])
+    UC2([Switch language on any page])
+    UC3([Read education & subjects])
+    UC4([View projects on GitHub])
+    UC5([Send message via contact form])
+    UC6([Read privacy statement])
+    UC7([Update content JSON & rebuild])
+    UC8([Deploy to InfinityFree])
+  end
+  V --> UC1
+  V --> UC2
+  V --> UC5
+  V --> UC6
+  T --> UC3
+  T --> UC4
+  T --> UC5
+  O --> UC7
+  O --> UC8
+  UC5 -. include .-> UC6

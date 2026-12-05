@@ -1,0 +1,19 @@
+sequenceDiagram
+  actor U as Visitor
+  participant B as Browser
+  participant R as / (root index.html)
+  participant P as /en/ page + main.js
+  participant S as localStorage
+  U->>B: open https://site/
+  B->>R: GET /
+  R->>S: read "lang"
+  alt saved language exists
+    S-->>R: "ru"
+  else nothing saved
+    R->>B: navigator.languages
+  end
+  R->>B: location.replace("/ru/")
+  U->>P: click "EN" in header (while at #projects)
+  P->>S: save lang = "en"
+  P->>B: navigate to /en/#projects
+  B-->>U: English page, <html lang="en">, same section
