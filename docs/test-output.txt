@@ -9,10 +9,10 @@ PASS  AT-07  External links open safely (noopener) and use HTTPS
 PASS  AT-08  Accessibility: alt text, labels, one h1, skip link, unique ids
 PASS  AT-09  Kazakh, Cyrillic and Japanese characters are present (UTF-8)
 PASS  AT-10  Privacy: no full email, phone or student ID in HTML; no third-party requests
-PASS  AT-11  Performance: total size of dist/ under 200 KB, no inline scripts/styles (CSP) — 75.5 KB
+PASS  AT-11  Performance: total size of dist/ under 200 KB, no inline scripts/styles (CSP) — 75.8 KB
 PASS  AT-12  Colour contrast of text pairs ≥ 4.5:1 (light and dark theme) — min 5.09:1 (focus ring included)
 PASS  AT-15  Every content string is actually used on a page
 PASS  AT-13  .htaccess forces HTTPS, sets CSP and the 404 page
-PASS  AT-14  No secrets or placeholder text in source — 14 files scanned
+PASS  AT-14  No secrets or placeholder text in source — 15 files scanned
 
 15/15 passed

@@ -12,9 +12,9 @@
 
 The complete prompts and responses (including every file the assistant wrote and every command it ran) are in `03_AI_Evidence.pdf`. The repository keeps only this summary, because the raw log contains the student ID from the first prompt.
 
-## 7.2 AI-use record (six meaningful exchanges)
+## 7.2 AI-use record (seven meaningful exchanges)
 
-Exchanges 1–2 started from my own prompts. Exchanges 3–6 are steps the agent ran inside the task from prompt 2: testing, debugging, review and refactoring. For each one, the evidence file records its exact tool inputs and outputs.
+Exchanges 1, 2 and 7 started from my own prompts (11 prompts in total in the log). Exchanges 3–6 are steps the agent ran inside the task from prompt 2: testing, debugging, review and refactoring. For each one, the evidence file records its exact tool inputs and outputs.
 
 | # | Phase | Prompt (summary) | Output used | Problems found | Changes made by me / on my request | Verification |
 |---|---|---|---|---|---|---|
@@ -24,6 +24,8 @@ Exchanges 1–2 started from my own prompts. Exchanges 3–6 are steps the agent
 | E4 | Debugging | Screenshots for the report came out cut on the right and one was blank | Diagnosis: headless Edge has a minimum window width (~500 px), and anchor screenshots render blank. These are tool artefacts, not site bugs | A layout bug was suspected at first | Mobile screenshots taken through a 375 px iframe. Same pages re-checked in a real browser (`scrollWidth ≤ innerWidth`) | Real-browser screenshot of `/ja/#projects` |
 | E5 | Review | Agentic code review against requirements, security, accessibility, maintainability and translations, with repository map and constraints (context engineering) | 12 findings with file:line and evidence | Some findings needed verification (WebP claim, contrast numbers, cookie on the host) | See §7.4 | Byte header of the image (`RIFF…WEBP`), contrast recomputed (2.27:1), browser re-test |
 | E6 | Refactoring / fixes | Apply accepted findings, keep tests green, update docs | Commit `8f59643`: scroll-spy for sections, focus ring, `aria-label`, dev-server hardening, WebP, CSP, 404 layout, translations; new test AT-15 | Agent suggested splitting `sections()` into 7 functions | Kept one template, corrected the doc and added a test instead (see §7.4) | `npm test` 15/15; scrolling to Subjects gives `/kk/#subjects` in the browser |
+
+| E7 | Deployment / debugging | "I didn't quite understand what to do — do it yourself" (deployment) | The assistant drove the browser: free plan, GitHub repository `Madik890/personal-site`, FTPS upload script; I entered passwords, the captcha and the FTP password myself | The captcha did not load in the embedded browser (Cloudflare Turnstile error 300030). The first upload failed with FTP 530. On the live site the `#section` was rewritten near the page end. | Captcha done in my own browser. The script now trims the password and checks the login once first. The scroll-spy starts only after a manual scroll (D-12, D-13). | 12/12 files uploaded; DT-01…DT-08 on `https://24b031756.freedev.app/` |
 
 ## 7.3 Context engineering
 
