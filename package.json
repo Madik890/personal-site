@@ -1,0 +1,13 @@
+{
+  "name": "madiyar-personal-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Multilingual (KK/RU/EN/JA) personal website — Software Engineering TSIS #01",
+  "license": "MIT",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node tools/build.mjs && node tests/check.mjs",
+    "serve": "node tools/serve.mjs 8080"
+  }
+}

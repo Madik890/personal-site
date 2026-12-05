@@ -1,0 +1,115 @@
+{
+  "langName": "English",
+  "meta": {
+    "title": "Madiyar Yernazarov — Information Systems student at KBTU",
+    "description": "Personal website of Madiyar Yernazarov, 3rd-year Information Systems student at KBTU (Almaty): education, subjects, projects, hobbies and plans."
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "brand": "M. Yernazarov",
+    "language": "Language",
+    "menu": "Sections",
+    "about": "About",
+    "education": "Education",
+    "subjects": "Subjects",
+    "interests": "Interests",
+    "projects": "Projects",
+    "plans": "Plans",
+    "contact": "Contact"
+  },
+  "hero": {
+    "hello": "Hi, I'm Madiyar",
+    "name": "Madiyar Yernazarov",
+    "intro": "I am a 3rd-year Information Systems student at Kazakh-British Technical University. I like building things — from web projects to small games in Unreal Engine — and I want to become a game developer.",
+    "photoAlt": "Pixel-art portrait of Madiyar: a young man with dark brown hair in a white shirt, showing a hand gesture",
+    "ctaProjects": "See my projects",
+    "ctaContact": "Write to me"
+  },
+  "education": {
+    "title": "Education",
+    "uniLabel": "University",
+    "uni": "Kazakh-British Technical University (KBTU), Almaty",
+    "school": "School of Information Technology and Engineering (SITE)",
+    "major": "Major: Information Systems",
+    "year": "3rd year of the bachelor's programme",
+    "highLabel": "High school",
+    "high": "BINOM School named after Abish Kekilbayev, Astana",
+    "highText": "At school I tried my best to be an active student and took part in organising school events."
+  },
+  "subjects": {
+    "title": "Completed subjects",
+    "lead": "A few courses I have finished at KBTU and what they were like for me.",
+    "items": [
+      { "name": "Unreal Engine 5", "text": "A really fun discipline about making games in Unreal Engine 5. It demands a lot of time, but it is the course closest to my dream job." },
+      { "name": "Algorithms and Data Structures", "text": "Sorting, searching, trees, graphs and complexity analysis. The way to the final exam was hard, with many difficult assignments — but thanks to that preparation, the final itself felt easy." },
+      { "name": "Discrete Mathematics", "text": "Logic, sets, combinatorics and graph theory. Honestly, it started to make sense to me only in the middle of the semester, and after that the topics connected together." },
+      { "name": "Programming Principles", "text": "Basics of programming in Python: functions, lambdas, classes and inheritance, practised in weekly labs. The lecturer was a kind and extraordinary person, which made learning easier." },
+      { "name": "Physical Education", "text": "A good break from screens — if you choose the right sport section. Choosing the wrong one is a lesson of its own." }
+    ]
+  },
+  "interests": {
+    "title": "Interests and activities",
+    "hobbiesTitle": "Hobbies",
+    "hobbies": [
+      "Playing the piano",
+      "Drawing",
+      "Video games and how they are made"
+    ],
+    "hobbiesText": "Piano and drawing take me to a calm, inspiring place when I feel nervous.",
+    "activitiesTitle": "Extracurricular activities",
+    "activities": [
+      "Conducted an interview with a well-known public person",
+      "Helped organise school and student events"
+    ],
+    "achievementsTitle": "Achievements",
+    "achievementsText": "I have not taken part in olympiads or competitions yet. My achievements so far are being an active student at school, helping run events, and the projects below."
+  },
+  "projects": {
+    "title": "Projects",
+    "lead": "Things I have built or am building. Links lead to my public GitHub.",
+    "open": "Open on GitHub",
+    "items": [
+      { "name": "Capri", "text": "An AI assistant project. It is in early development — the repository has been created, the code is not published yet.", "tags": "AI · in development", "url": "" },
+      { "name": "Phone shop (Web Development)", "text": "A working web project of an online phone store, built step by step in Web Development labs: HTML/CSS pages and a backend for the shop.", "tags": "HTML · CSS · Python backend", "url": "https://github.com/Madik890/WEB_DEV3.0" },
+      { "name": "Programming Principles labs", "text": "My solutions to Programming Principles course tasks in Python: labs 2–11, functions, lambdas, classes and inheritance.", "tags": "Python", "url": "https://github.com/Madik890/Madiyar" },
+      { "name": "This website", "text": "A personal website in four languages made with an AI coding assistant as part of the Software Engineering course, with requirements, UML, tests and code review.", "tags": "HTML · CSS · JavaScript · Node.js", "url": "" }
+    ],
+    "github": "All repositories on GitHub"
+  },
+  "plans": {
+    "title": "Future plans",
+    "steps": [
+      { "when": "Now", "text": "Finish my studies in Information Systems at KBTU and keep learning Unreal Engine." },
+      { "when": "Next", "text": "Continue my studies in Astana at Astana IT University (AITU)." },
+      { "when": "Goal", "text": "Become a great game developer and create games people remember." }
+    ]
+  },
+  "contact": {
+    "title": "Contact",
+    "lead": "The easiest way to reach me is this form — it opens your email app with a ready message. You can also find me on GitHub.",
+    "name": "Your name",
+    "message": "Message",
+    "send": "Send via email app",
+    "errName": "Please enter your name (2–60 characters).",
+    "errMessage": "Please write a message (10–1000 characters).",
+    "sentNote": "Your email app should open now. If it did not, write to the address shown below.",
+    "emailLabel": "Email",
+    "noscriptEmail": "Email: e.madiar2007 [at] gmail [dot] com",
+    "subject": "Message from your website",
+    "privacyTitle": "Privacy",
+    "privacy": "This site uses no cookies, analytics or third-party services. The form does not send or store anything on the server — it only opens your own email program. The site remembers your chosen language in your browser (localStorage) and nothing else."
+  },
+  "footer": {
+    "rights": "Made by Madiyar Yernazarov with an AI coding assistant",
+    "license": "Source code: MIT licence",
+    "top": "Back to top"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page does not exist. Go back to the home page.",
+    "home": "Home page"
+  },
+  "root": {
+    "choose": "Choose a language"
+  }
+}
